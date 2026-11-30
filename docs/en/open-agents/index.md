@@ -40,6 +40,14 @@ Agentic and open-source AI workloads on EKS/Graviton — custom agents, orchestr
 
     [:octicons-arrow-right-24: View](claude-managed-agents-eks/index.md)
 
+-   :material-pause-circle-outline:{ .lg .middle } **Agent Substrate on EKS**
+
+    ---
+
+    Run stateful, gVisor-sandboxed actors on EKS 1.37 and Graviton with S3 snapshots and Pod Identity. Suspend idle actors to storage and resume them on any free worker
+
+    [:octicons-arrow-right-24: View](substrate-eks/index.md)
+
 -   :material-school:{ .lg .middle } **Distributed Training**
 
     ---

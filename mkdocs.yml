@@ -140,6 +140,7 @@ plugins:
             Crypto Trading Agent: Crypto Trading Agent
             Agents on EKS with AgentCore Primitives: Agents on EKS with AgentCore Primitives
             Claude Managed Agents on EKS: Claude Managed Agents on EKS
+            Agent Substrate on EKS: Agent Substrate on EKS
             Disaggregated Inference (Dynamo): Disaggregated Inference (Dynamo)
             KV-Aware Routing (Dynamo): KV-Aware Routing (Dynamo)
             Ray + EFA on EKS: Ray + EFA on EKS
@@ -281,6 +282,7 @@ nav:
       - Crypto Trading Agent: open-agents/crypto-trading-agent/index.md
       - Agents on EKS with AgentCore Primitives: open-agents/eks-agentcore-primitives/index.md
       - Claude Managed Agents on EKS: open-agents/claude-managed-agents-eks/index.md
+      - Agent Substrate on EKS: open-agents/substrate-eks/index.md
       - Distributed Training: open-agents/distributed-training.md
       - PyTorch Native: open-agents/pytorch-native.md
   - Training & Events:
