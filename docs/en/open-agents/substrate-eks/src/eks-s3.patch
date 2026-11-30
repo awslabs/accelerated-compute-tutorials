@@ -1,0 +1,104 @@
+diff --git a/manifests/ate-install/ate-api-server.yaml b/manifests/ate-install/ate-api-server.yaml
+index 2d55f435..fa7c5043 100644
+--- a/manifests/ate-install/ate-api-server.yaml
++++ b/manifests/ate-install/ate-api-server.yaml
+@@ -140,7 +140,11 @@ spec:
+         # the kind overlay). ate-api-server exits if ATE_STORAGE_BACKEND is
+         # set on it.
+         - name: ATE_STORAGE_BACKEND
+-          value: "gcs"
++          value: "s3"
++        # EKS: credentials come from the EKS Pod Identity association for the
++        # ate-api-server service account.
++        - name: AWS_REGION
++          value: ap-southeast-1
+         - name: ATE_API_ACTOR_JWT_ISSUER
+           valueFrom:
+             configMapKeyRef:
+diff --git a/manifests/ate-install/ate-otel-config.yaml b/manifests/ate-install/ate-otel-config.yaml
+index ac0f3e23..7e6001e0 100644
+--- a/manifests/ate-install/ate-otel-config.yaml
++++ b/manifests/ate-install/ate-otel-config.yaml
+@@ -36,3 +36,6 @@ metadata:
+   namespace: ate-system
+ data:
+   OTEL_EXPORTER_OTLP_ENDPOINT: http://opentelemetry-collector.gke-managed-otel.svc.cluster.local:4317
++  # EKS: no collector in this install; keep the SDKs from retrying a GKE address.
++  OTEL_TRACES_EXPORTER: none
++  OTEL_METRICS_EXPORTER: none
+diff --git a/manifests/ate-install/atelet.yaml b/manifests/ate-install/atelet.yaml
+index 7036665b..810126d0 100644
+--- a/manifests/ate-install/atelet.yaml
++++ b/manifests/ate-install/atelet.yaml
+@@ -222,7 +222,11 @@ spec:
+         # storage settings of its own and exits if ATE_STORAGE_BACKEND is set
+         # on it.
+         - name: ATE_STORAGE_BACKEND
+-          value: "gcs"
++          value: "s3"
++        # EKS: credentials come from the EKS Pod Identity association for the
++        # atelet service account (container credentials endpoint).
++        - name: AWS_REGION
++          value: ap-southeast-1
+         # On GCS each transfer runs on a token scoped to its actor, from the
+         # credential exchange the control sidecar serves on the ate-api-server
+         # Service. The plugin derives the exchange's address and certificate
+@@ -255,12 +259,8 @@ spec:
+       - name: atelet
+         image: ko://go.ate.dev/substrate/cmd/atelet
+         args:
+-        # Pull credentials come from the node's own kubelet credential provider
+-        # plugin (mounted read-only below) rather than a cloud SDK compiled into
+-        # atelet, so the same atelet authenticates to Artifact Registry on GKE
+-        # and to ECR on EKS.
+-        - --image-credential-provider-config=/run/image-credential-provider/config.yaml
+-        - --image-credential-provider-bin-dir=/run/image-credential-provider/bin
++        # EKS: no image credential provider; actor and worker images are pulled
++        # anonymously from public registries.
+         - --grpc-server-cred-bundle=/run/podidentity.podcert.ate.dev/credential-bundle.pem
+         - --client-ca-certs=/run/podidentity.podcert.ate.dev/trust-bundle.pem
+         - --ateapi-ca-file=/run/servicedns.podcert.ate.dev/trust-bundle.pem
+@@ -377,12 +377,6 @@ spec:
+         - name: host-dev
+           mountPath: /host/dev
+           readOnly: true
+-        - name: image-credential-provider-bin
+-          mountPath: /run/image-credential-provider/bin
+-          readOnly: true
+-        - name: image-credential-provider-config
+-          mountPath: /run/image-credential-provider/config.yaml
+-          readOnly: true
+       volumes:
+       - name: objectstore-plugin
+         emptyDir: {}
+@@ -415,19 +409,6 @@ spec:
+         hostPath:
+           path: /dev
+           type: Directory
+-      # The kubelet's own credential provider bin dir and config; these paths
+-      # are GKE's, other node distributions differ. The bin dir also holds the
+-      # node's other kubelet-installed binaries -- the plugin contract is
+-      # directory-scoped, so a narrower mount would have to hard-code the
+-      # provider name and give up being cloud-agnostic.
+-      - name: image-credential-provider-bin
+-        hostPath:
+-          path: /home/kubernetes/bin
+-          type: DirectoryOrCreate
+-      - name: image-credential-provider-config
+-        hostPath:
+-          path: /etc/srv/kubernetes/cri_auth_config.yaml
+-          type: FileOrCreate
+       # Identity for mutual TLS with the ate-apiserver. atelet is not behind a
+       # Service, so it uses a podidentity (SPIFFE) cert rather than a servicedns
+       # serving cert (which requires DNS SANs it would not have); the
+diff --git a/manifests/ate-install/base/kustomization.yaml b/manifests/ate-install/base/kustomization.yaml
+index a472aefa..1854a1e6 100644
+--- a/manifests/ate-install/base/kustomization.yaml
++++ b/manifests/ate-install/base/kustomization.yaml
+@@ -32,6 +32,5 @@ resources:
+   - ../ate-controller.yaml
+   - ../atelet.yaml
+   - ../atenet-router.yaml
+-  - ../atenet-router-monitoring.yaml
+   - ../ate-otel-config.yaml
+   - ../ate-system-networkpolicies.yaml

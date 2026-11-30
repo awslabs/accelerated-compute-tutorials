@@ -37,7 +37,7 @@ spec:
           karpenter.sh/nodepool: general-purpose
         containers:
           - name: ray-head
-            image: 361185619080.dkr.ecr.us-east-2.amazonaws.com/ray-efa:2.58.0-efa-vllm
+            image: REPLACE_WITH_ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/ray-efa:2.58.0-efa-vllm
             ports:
               - containerPort: 6379
                 name: gcs
@@ -91,7 +91,7 @@ spec:
               effect: NoSchedule
           containers:
             - name: ray-worker
-              image: 361185619080.dkr.ecr.us-east-2.amazonaws.com/ray-efa:2.58.0-efa-vllm
+              image: REPLACE_WITH_ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/ray-efa:2.58.0-efa-vllm
               env:
                 # --- NCCL over EFA (libfabric OFI provider) ---
                 - name: FI_PROVIDER

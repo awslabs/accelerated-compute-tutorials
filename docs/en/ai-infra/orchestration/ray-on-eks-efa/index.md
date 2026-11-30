@@ -299,7 +299,8 @@ fine-tuning and inference paths so the whole lab runs on a single Ray version:
 | `ray-efa:2.58.0-efa-vllm` | `rayproject/ray:2.58.0-py311-gpu` | EFA + aws-ofi-nccl + **vLLM 0.26.0** | Part A (fine-tuning) **and** Part B (inference) |
 
 ```bash
-export ECR="<account>.dkr.ecr.${AWS_REGION}.amazonaws.com"
+export ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+export ECR="${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
 aws ecr create-repository --region ${AWS_REGION} --repository-name ray-efa || true
 aws ecr get-login-password --region ${AWS_REGION} \
   | docker login --username AWS --password-stdin ${ECR}
@@ -308,6 +309,13 @@ aws ecr get-login-password --region ${AWS_REGION} \
 # Build for amd64 (the p5.48xlarge nodes) and push.
 docker buildx build --platform linux/amd64 -f Dockerfile.efa \
   -t ${ECR}/ray-efa:2.58.0-efa-vllm --push .
+```
+
+Point the manifests at your registry. They ship with a `REPLACE_WITH_ACCOUNT_ID` placeholder in the image reference:
+
+```bash
+sed -i.bak "s|REPLACE_WITH_ACCOUNT_ID|${ACCOUNT_ID}|" \
+  manifests/ray-cluster-efa.yaml manifests/inference-rayservice.yaml manifests/finetune-rayjob.yaml
 ```
 
 The Dockerfile:

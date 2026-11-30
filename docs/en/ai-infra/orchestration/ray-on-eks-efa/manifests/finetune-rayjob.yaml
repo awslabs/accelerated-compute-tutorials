@@ -147,7 +147,7 @@ spec:
       restartPolicy: Never
       containers:
         - name: ray-job-submitter
-          image: 361185619080.dkr.ecr.us-east-2.amazonaws.com/ray-efa:2.58.0-efa-vllm
+          image: REPLACE_WITH_ACCOUNT_ID.dkr.ecr.us-east-2.amazonaws.com/ray-efa:2.58.0-efa-vllm
           env:
             - name: HF_TOKEN
               valueFrom:
