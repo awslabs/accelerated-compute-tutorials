@@ -105,6 +105,8 @@ plugins:
             Past Events: 지난 행사
             Preparation: 사전 준비
             Monitoring & Scaling: 모니터링 & 스케일링
+            vLLM Monitoring: vLLM 모니터링
+            GPU Monitoring Architecture: GPU 모니터링 아키텍처
             Learning: 학습하기
             Learning Path: 학습경로
             Capacity Monitoring: Capacity 모니터링
@@ -229,8 +231,11 @@ nav:
           - Slurm-based GPU Training Cluster: ai-infra/architectures/large-scale-gpu-training.md
       - AI Infra Operations:
           - ai-infra/operations/index.md
-          - Monitoring & Scaling: ai-infra/operations/monitoring-scaling.md
-          - Capacity Monitoring: ai-infra/operations/cb-monitoring-system.md
+          - Monitoring & Scaling:
+              - ai-infra/operations/monitoring/index.md
+              - vLLM Monitoring: ai-infra/operations/monitoring-scaling.md
+              - GPU Monitoring Architecture: ai-infra/operations/gpu-monitoring-architecture.md
+              - Capacity Monitoring: ai-infra/operations/cb-monitoring-system.md
       - AI Infra Application:
           - ai-infra/application/index.md
       - AI Infra Deep Dive:

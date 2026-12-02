@@ -1,4 +1,4 @@
-# vLLM 프로덕션 모니터링 & 스케일링
+# vLLM 모니터링
 
 | 환경 | EKS + vLLM + Grafana/Prometheus + DCGM Exporter |
 | --- | --- |
