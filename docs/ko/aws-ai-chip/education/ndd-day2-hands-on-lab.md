@@ -104,7 +104,7 @@ python -c "import torch; print(torch.__version__); t = torch.randn(2,2).to('neur
     [W] Warning only once for all operators, other operators may also be overridden. Overriding a previously registered kernel for the same operator and the same dispatch key operator: aten::gather.out(...) dispatch key: PrivateUse1
     ```
 
-    이는 Neuron 백엔드가 **~2000개 ATen op을 PrivateUse1 키로 등록**하는 정상 과정입니다.
+    이는 Neuron 백엔드가 **~2000개 ATen op을 PrivateUse1 키로 등록하는** 정상 과정입니다.
     기존 CPU 기본 커널을 Neuron 커널로 덮어씌우는 것이며, 이 경고가 뜨면 백엔드가 정상 로드된 것입니다.
     한 번만 출력되고 이후에는 나타나지 않습니다.
 
@@ -647,7 +647,7 @@ Throughput      : 537.4 tok/s
 
 #### `run.py`에 fallback 체크 코드 추가
 
-`run.py`의 `Generated IDs` 출력 바로 다음 줄에 **한 줄**만 추가합니다:
+`run.py`의 `Generated IDs` 출력 바로 다음 줄에 **한 줄만** 추가합니다:
 
 ```python
     print(f"\nCPU fallback ops: {torch_neuronx.get_fallback_ops()}")
@@ -689,10 +689,10 @@ CPU fallback ops: ['aten::sort.values_stable', 'aten::multinomial']
     | `--greedy` | `argmax.out` (1개) | 426 tok/s | 미미 (토큰당 1회) |
     | sampling | `sort` + `multinomial` (2개) | 52 tok/s | **심각** (매 토큰 반복) |
 
-    같은 모델, 같은 compile인데 **CPU fallback ops 차이로 8배 성능 차이**가 발생합니다.
+    같은 모델, 같은 compile인데 **CPU fallback ops 차이로 8배 성능 차이가** 발생합니다.
 
     실무에서는 vLLM이 sampling을 자체 처리하므로 이 fallback은 문제되지 않습니다.
-    여기서는 **fallback을 감지하는 방법**을 익히는 것이 목적입니다.
+    여기서는 **fallback을 감지하는 방법을** 익히는 것이 목적입니다.
 
 !!! tip "핵심 API"
     ```python

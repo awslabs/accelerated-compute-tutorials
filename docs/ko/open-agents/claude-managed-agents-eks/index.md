@@ -5,9 +5,9 @@ description: Anthropic Managed Agents의 실행 계층을 자체 EKS 클러스�
 
 # Claude Managed Agents on Amazon EKS — 셀프 호스팅 샌드박스
 
-[Anthropic Managed Agents](https://platform.claude.com/docs/en/managed-agents)는 호스팅형 에이전트 루프입니다. Claude, 대화 상태, 환경별 작업 큐가 모두 Anthropic 컨트롤 플레인에서 실행됩니다. [셀프 호스팅 샌드박스](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes)를 사용하면 오케스트레이션은 Anthropic 측에 그대로 두되 **툴 및 코드 실행만 여러분이 제어하는 인프라로 이동**합니다 — 여러분의 VPC 내부, 여러분의 egress 정책 아래, 여러분의 감사 제어 하에서. 에이전트의 파일, 프로세스, 네트워크 트래픽은 여러분의 환경에 머뭅니다.
+[Anthropic Managed Agents](https://platform.claude.com/docs/en/managed-agents)는 호스팅형 에이전트 루프입니다. Claude, 대화 상태, 환경별 작업 큐가 모두 Anthropic 컨트롤 플레인에서 실행됩니다. [셀프 호스팅 샌드박스](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes)를 사용하면 오케스트레이션은 Anthropic 측에 그대로 두되 **툴 및 코드 실행만 여러분이 제어하는 인프라로 이동합니다** — 여러분의 VPC 내부, 여러분의 egress 정책 아래, 여러분의 감사 제어 하에서. 에이전트의 파일, 프로세스, 네트워크 트래픽은 여러분의 환경에 머뭅니다.
 
-이 가이드는 [kubernetes-sigs/agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox) 프로젝트를 사용해 그 실행 계층을 **Amazon EKS**에 배포합니다. Anthropic이 [GKE Agent Sandbox](https://agent-sandbox.sigs.k8s.io/docs/use-cases/anthropic-managed-agents/)용으로 공개한 레퍼런스 아키텍처를 Karpenter, gVisor 격리, EKS 네이티브 스토리지, Kubernetes 네트워크 정책 기반의 EKS 환경으로 각색했습니다.
+이 가이드는 [kubernetes-sigs/agent-sandbox](https://github.com/kubernetes-sigs/agent-sandbox) 프로젝트를 사용해 그 실행 계층을 **Amazon EKS에** 배포합니다. Anthropic이 [GKE Agent Sandbox](https://agent-sandbox.sigs.k8s.io/docs/use-cases/anthropic-managed-agents/)용으로 공개한 레퍼런스 아키텍처를 Karpenter, gVisor 격리, EKS 네이티브 스토리지, Kubernetes 네트워크 정책 기반의 EKS 환경으로 각색했습니다.
 
 !!! warning "프리뷰 소프트웨어"
     Anthropic 셀프 호스팅 샌드박스와 Agent Sandbox 프로젝트는 모두 초기 단계이며, API가 예고 없이 변경될 수 있습니다. 프로덕션 수준으로 하드닝된 구성이 아니라, 여러분의 배포를 위한 시작점으로 사용하세요.
@@ -28,8 +28,8 @@ Anthropic의 가장 단순한 레퍼런스는 "`ant beta:worker poll`을 N개 �
 
 Agent Sandbox 프리미티브는 책임을 분리합니다.
 
-- **작은 dispatcher 하나**가 큐를 폴링합니다. 신뢰할 수 없는 코드를 실행하지 않고 claim 바인딩만 수행합니다.
-- **각 작업 항목마다 `SandboxClaim`을 생성**하여 `SandboxWarmPool`의 사전 예열된 Pod를 1초 미만에 바인딩하므로, 새 세션이 이미지 pull을 기다리지 않습니다.
+- **작은 dispatcher 하나가** 큐를 폴링합니다. 신뢰할 수 없는 코드를 실행하지 않고 claim 바인딩만 수행합니다.
+- **각 작업 항목마다 `SandboxClaim`을 생성하여** `SandboxWarmPool`의 사전 예열된 Pod를 1초 미만에 바인딩하므로, 새 세션이 이미지 pull을 기다리지 않습니다.
 - **Pod당 세션 하나.** Pod는 정확히 한 세션의 워커를 실행하고 세션 종료 시 폐기됩니다. 단일 샌드박스의 blast radius는 세션 하나입니다.
 - **Warm Pool이 그 뒤에서 다시 채워져** 다음 세션도 빠르게 유지됩니다.
 
@@ -73,7 +73,7 @@ Anthropic 자격 증명은 두 가지이며, 이 둘을 분리하는 것이 보�
 ## 전체 동작 흐름
 
 1. 셀프 호스팅 환경을 대상으로 세션을 생성합니다. Anthropic이 이를 작업 항목으로 큐에 넣습니다.
-2. **dispatcher**가 작업 큐를 롱 폴링하여 항목을 claim하고, Warm Pool의 준비된 Pod를 바인딩하는 `SandboxClaim`을 생성합니다.
+2. **dispatcher가** 작업 큐를 롱 폴링하여 항목을 claim하고, Warm Pool의 준비된 Pod를 바인딩하는 `SandboxClaim`을 생성합니다.
 3. **지연 바인딩(late binding):** Pod는 어떤 세션을 처리할지 알기 전에 이미 실행 중이므로 session ID를 컨테이너 env var로 전달할 수 없습니다. 워커 이미지는 작은 HTTP 리스너를 실행하고 dispatcher가 `{session_id, work_id}`를 POST할 때까지 대기합니다.
 4. 그 후 워커가 `ant beta:worker run`을 exec합니다. `ant`는 작업 항목을 ack하고, 에이전트의 skills와 memory store를 다운로드하고, 각 툴 호출을 로컬에서 실행하며, 결과를 `api.anthropic.com`으로 스트리밍합니다.
 5. 세션이 유휴 상태가 되면 워커가 종료되고, 컨트롤러가 샌드박스를 삭제하며, Warm Pool이 새 교체본을 띄웁니다.
@@ -267,7 +267,7 @@ kubectl -n claude-agents logs -l app=claude-agent-worker --tail=20 --prefix
 `SandboxWarmPool`은 고정 `replicas: 2`로 배포됩니다. 실제 트래픽에서는 큐 depth로 스케일하세요. 두 가지 방법:
 
 - **`/scale` 서브리소스에 HPA.** `SandboxWarmPool`은 `/scale`을 노출하므로 `HorizontalPodAutoscaler`가 커스텀/외부 메트릭으로 이를 타깃할 수 있습니다.
-- **stats-adapter 사이드카.** 작은 프로세스가 약 15초마다 Anthropic `work.stats` 엔드포인트를 읽고 동시 세션 수에 맞춰 Warm Pool 복제본 수를 patch합니다. 이 경로는 **조직 API 키**가 필요하므로 dispatcher 네임스페이스에만 두고 worker Pod에는 절대 두지 마세요. 동작하는 `stats-adapter`는 Anthropic의 [GKE 레퍼런스 구현](https://github.com/GoogleCloudPlatform/kubernetes-engine-samples/tree/main/ai-ml/anthropic-agent-sandbox)을 참고하세요.
+- **stats-adapter 사이드카.** 작은 프로세스가 약 15초마다 Anthropic `work.stats` 엔드포인트를 읽고 동시 세션 수에 맞춰 Warm Pool 복제본 수를 patch합니다. 이 경로는 **조직 API 키가** 필요하므로 dispatcher 네임스페이스에만 두고 worker Pod에는 절대 두지 마세요. 동작하는 `stats-adapter`는 Anthropic의 [GKE 레퍼런스 구현](https://github.com/GoogleCloudPlatform/kubernetes-engine-samples/tree/main/ai-ml/anthropic-agent-sandbox)을 참고하세요.
 
 ---
 

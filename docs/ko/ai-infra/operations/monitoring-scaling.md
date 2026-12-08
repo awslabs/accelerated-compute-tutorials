@@ -43,7 +43,7 @@
 
 | 전통 ML에서 보던 것 | LLM에서는 이것으로 대체 |
 | --- | --- |
-| CPU 사용율 → 스케일 판단 | ❌ 의미없음 → **Queue Depth**로 판단 |
+| CPU 사용율 → 스케일 판단 | ❌ 의미없음 → **Queue Depth로** 판단 |
 | Response Time (단일 값) | **TTFT + TPOT** 분리 필요 (UX 영향 상이) |
 | Memory 사용율 | **KV Cache 사용율** (일반 Memory는 참고만) |
 | Error Rate | 동일하게 유효 + **Preemption Count** 추가 |

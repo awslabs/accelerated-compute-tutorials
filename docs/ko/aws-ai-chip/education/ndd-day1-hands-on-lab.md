@@ -476,7 +476,7 @@ print(f"\nConfig B throughput vs A: {speedup:.2f}x")
 | Bucket 수 | 1 | 3 |  |
 
 !!! tip "핵심"
-    Config B는 Throughput **+60%** (더 많은 요청 동시 처리)이지만, 개별 사용자 체감 TTFT/TPOT는 **2배 이상 증가**합니다. `--max-concurrency`를 서버의 `max_num_seqs`와 맞춰야 실제 차이가 드러납니다 (둘 다 4로 놓으면 동일한 결과가 나옴!).
+    Config B는 Throughput **+60%** (더 많은 요청 동시 처리)이지만, 개별 사용자 체감 TTFT/TPOT는 **2배 이상 증가합니다**. `--max-concurrency`를 서버의 `max_num_seqs`와 맞춰야 실제 차이가 드러납니다 (둘 다 4로 놓으면 동일한 결과가 나옴!).
 
 
 ### 2-5. 실전 적용 사고
@@ -488,7 +488,7 @@ print(f"\nConfig B throughput vs A: {speedup:.2f}x")
 | API 서비스 (SLA 있음) | seqs=8~12, 중간 | TTFT P95 < 1s + 적정 처리량 |
 
 !!! tip "핵심 교훈"
-    Neuron에서는 Bucket이 고정 크기 NEFF를 만들기 때문에, 버킷 설계가 곧 SLA 설계입니다. GPU처럼 동적으로 배치를 키우는 것이 아니라, **미리 어떤 부하 패턴을 지원할지 결정**해야 합니다.
+    Neuron에서는 Bucket이 고정 크기 NEFF를 만들기 때문에, 버킷 설계가 곧 SLA 설계입니다. GPU처럼 동적으로 배치를 키우는 것이 아니라, **미리 어떤 부하 패턴을 지원할지 결정해야** 합니다.
 
 
 ✅ **체크포인트**: `compare_benchmarks.py` 실행하여 두 Config의 수치 비교 확인 + 트레이드오프 이해
@@ -669,7 +669,7 @@ NEURON_SKIP_EFA_AFFINITY=1 vllm serve meta-llama/Llama-3.2-1B-Instruct \
 | `output_dir` | str | `~/neuron-profiles` | 출력 디렉토리 |
 | `sys_trace_max_events_per_nc` | int | null | null (NRT 기본값) |
 
-> `activities`** 유효 값**: `"system_profile"`, `"device_profile"`, `"host_memory"`, `"cpu_util"`, `"all"`
+> **`activities` 유효 값**: `"system_profile"`, `"device_profile"`, `"host_memory"`, `"cpu_util"`, `"all"`
 
 **Step 1-고급 Iteration 제어 — 웜업 건너뛰기(실제 실습 활용 커멘트)**
 
@@ -871,7 +871,7 @@ neuron-explorer view -v 2 -d /home/ubuntu/neuron-profiles --display-name "lab1-v
 ```
 
 !!! warning
-    `--display-name`** 은 필수입니다.** 빠뜨리면 `FATA[0000] Missing --display-name` 에러 발생.
+    **`--display-name`은 필수입니다.** 빠뜨리면 `FATA[0000] Missing --display-name` 에러 발생.
 
 
 **브라우저** → `http://localhost:3001`

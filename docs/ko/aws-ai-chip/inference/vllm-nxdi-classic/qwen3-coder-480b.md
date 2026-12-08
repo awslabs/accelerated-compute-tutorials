@@ -4,13 +4,13 @@
 
 # Qwen3-Coder-480B Inference on AWS Trainium2 (Trn2) with vLLM
 
-이 가이드는 **AWS Trainium2 (Trn2)** 인스턴스에서 **vLLM**을 사용하여 [Qwen3-Coder-480B-A35B-Instruct](https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct) 모델을 서빙하고 추론하는 방법을 설명합니다.
+이 가이드는 **AWS Trainium2 (Trn2)** 인스턴스에서 **vLLM을** 사용하여 [Qwen3-Coder-480B-A35B-Instruct](https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct) 모델을 서빙하고 추론하는 방법을 설명합니다.
 
 본 가이드는 MoE(Mixture of Experts) 아키텍처를 지원하며, Neuron SDK에 최적화된 설정을 포함하고 있습니다.
 
 ## 📋 사전 준비 (Prerequisites)
 
-이 가이드를 실행하기 전에 **EC2 인스턴스 생성 및 스토리지 설정**이 완료되어야 합니다.
+이 가이드를 실행하기 전에 **EC2 인스턴스 생성 및 스토리지 설정이** 완료되어야 합니다.
 대용량 모델(480B)을 다루기 위해 고성능 스토리지 구성을 권장합니다.
 
 - **[EC2 인스턴스 생성](https://github.com/leesjpe/compute-foundation-on-aws/blob/main/ec2/ec2-dlami-neuron.md) 및 [고성능 스토리지(RAID 0) 마운트](https://github.com/leesjpe/compute-foundation-on-aws/blob/main/storage/local-nvme-setup.md) 방법** 

@@ -4,7 +4,7 @@
 
 # Serving Llama3.1 70B Instruct on Trainium2 with vLLM + NxDI
 
-이 가이드는 **AWS Trainium2 `trn2.48xlarge`** 인스턴스에서 **vLLM 0.13 + NeuronX Distributed Inference (NxDI)**를 사용하여 [**Llama3.1 70B Instruct**](https://huggingface.co/meta-llama/Llama-3.1-70B-Instruct) 모델을 서빙하는 방법을 설명합니다.
+이 가이드는 **AWS Trainium2 `trn2.48xlarge`** 인스턴스에서 **vLLM 0.13 + NeuronX Distributed Inference (NxDI)를** 사용하여 [**Llama3.1 70B Instruct**](https://huggingface.co/meta-llama/Llama-3.1-70B-Instruct) 모델을 서빙하는 방법을 설명합니다.
 
 AWS Neuron 공식문서의 [Llama 3.3 70B 가이드](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/libraries/nxd-inference/tutorials/trn2-llama3.3-70b-tutorial.html)를 기반으로 Llama 3.1 70B에 맞게 구성되었습니다.
 
@@ -128,7 +128,7 @@ ls -lh Llama-3.1-70B-Instruct/
 
 **🔄 실행 방법:**
 
-이 가이드는 **권장 방법 (2단계 프로세스)**를 설명합니다:
+이 가이드는 **권장 방법 (2단계 프로세스)를** 설명합니다:
 1. **모델 컴파일** (첫 실행 시 1회, 20-50분 소요) - 명시적 컴파일로 디버깅 용이
 2. **vLLM 서버 실행** (컴파일된 모델 재사용) - 빠른 재시작 (1-3분)
 
@@ -153,7 +153,7 @@ python -m vllm.entrypoints.openai.api_server \
 - 최적화 설정은 JSON 한 줄로 작성 (줄바꿈 없이)
 - 컴파일된 모델은 자동으로 저장되어 재사용됨
 
-하지만 **프로덕션 환경에서는 사전 컴파일을 강력히 권장**합니다:
+하지만 **프로덕션 환경에서는 사전 컴파일을 강력히 권장합니다**:
 - 컴파일 실패 시 디버깅 용이
 - 서버 시작 시간 단축 (1-3분)
 - 컴파일 로그 명확히 확인 가능

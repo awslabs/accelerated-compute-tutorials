@@ -14,7 +14,7 @@ tags:
 ## What matters for self-hosting
 
 - **Large, but fits on one node.** It has 1.1T total parameters, but the default checkpoint is MXFP4 (626 GB), so a single 8-GPU node can serve it. Each token activates 55B parameters.
-- **Small KV cache for its context length.** 48 of its 64 layers use sliding-window attention over the last 512 tokens, so a 1M-token sequence needs only about 32 GiB of FP8 KV (section 2).
+- **Small KV cache for its context length.** 48 of its 64 layers use sliding-window attention over the last 512 tokens, so a 1M-token sequence needs only about 32 GiB of FP8 KV (see KV Cache Sizing below).
 - **Built for coding and agentic work.** It always reasons, and vLLM and SGLang ship dedicated reasoning and tool-call parsers for it.
 - **Released with a speculative decoding model (DSpark).** On coding tasks, it makes single-user decode about 3.5× faster.
 - **License allows commercial use, fine-tuning, and redistribution.** Check the [license text](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md) for conditions.
@@ -41,9 +41,7 @@ tags:
 
 </div>
 
----
-
-## 1. Model Summary
+## Model Summary
 
 | Item | Details |
 |---|---|
@@ -74,9 +72,7 @@ tags:
 
     We saw no accuracy difference in our P6-B200 measurements ([P6-B200 recipe](p6-b200.md), section 7.2).
 
----
-
-## 2. KV Cache Sizing
+## KV Cache Sizing
 
 Only 16 of the 64 layers use global attention over all tokens. The other 48 keep just the most recent 512 tokens, so the KV cache per token is small.
 
@@ -88,9 +84,7 @@ Only 16 of the 64 layers use global attention over all tokens. The other 48 keep
 
 Both vLLM and SGLang support hybrid KV allocation, which handles sliding-window layers separately, so they allocate KV as calculated above.
 
----
-
-## 3. What Fits on One Node (8 GPUs)
+## What Fits on One Node (8 GPUs)
 
 | Instance | GPU HBM | MXFP4 (626 GB) | MXFP8 (1.17 TB) | BF16 (2.22 TB) |
 |---|---|---|---|---|

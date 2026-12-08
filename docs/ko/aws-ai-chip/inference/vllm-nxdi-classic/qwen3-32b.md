@@ -4,7 +4,7 @@
 
 # Serving Qwen3 30B BF16 on Trainium2 with vLLM (NxD)
 
-이 가이드는 **AWS Trainium2 (`trn2.48xlarge`)** 인스턴스에서 **vLLM**과 **Neuronx Distributed (NxD)** 아키텍처를 사용하여 [**Qwen 3 (32B)**](https://huggingface.co/Qwen/Qwen3-32B) 모델을 서빙하는 방법을 설명합니다.
+이 가이드는 **AWS Trainium2 (`trn2.48xlarge`)** 인스턴스에서 **vLLM과** **Neuronx Distributed (NxD)** 아키텍처를 사용하여 [**Qwen 3 (32B)**](https://huggingface.co/Qwen/Qwen3-32B) 모델을 서빙하는 방법을 설명합니다.
 aws neuron 공식문서의 [Tutorial](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/libraries/nxd-inference/tutorials/sd-inference-tutorial.html) 을 기반으로 구성 되었습니다. 
 
 **Quickstart using Docker** vLLM이 사전 설치된 AWS Neuron 포크 버전의 사전 구성된 딥 러닝 컨테이너(DLC)를 활용합니다. 
@@ -34,7 +34,7 @@ V0를 사용하고 있다면 V1 으로의 마이그레이션을 고려하시길 
 ### 1. 🐳 Docker 기반 vLLM 서버 배포
 #### Step 1-1: Neuron vLLM 컨테이너 실행
 
-라이브러리 의존성 충돌을 방지하기 위해 AWS 공식 **Neuron Deep Learning Container (DLC)**를 사용합니다.
+라이브러리 의존성 충돌을 방지하기 위해 AWS 공식 **Neuron Deep Learning Container (DLC)를** 사용합니다.
 
 아래 명령어를 사용하여 컨테이너를 실행하고 내부 쉘로 진입합니다.
 *(고속 스토리지를 설정했다면 `/data` 마운트가 가능하며, EBS만 사용한다면 경로는 상황에 맞게 조정하세요.)*
@@ -97,7 +97,7 @@ curl http://localhost:8000/v1/models
 
 #### 🧪 Step 1-4: 추론 테스트 (Inference)
 
-**Host Machine**에서 컨테이너에서 실행 중인 vLLM 서버로의 추론 테스트를 수행합니다.
+**Host Machine에서** 컨테이너에서 실행 중인 vLLM 서버로의 추론 테스트를 수행합니다.
 
 ```bash
 curl http://localhost:8000/v1/completions \
@@ -113,7 +113,7 @@ curl http://localhost:8000/v1/completions \
 
 #### 📊 Step 1-5: Performance Benchmarking (via Host)
 
-이 가이드에서는 **Host Machine**에서 vLLM 서버를 벤치마킹하는 방법을 설명합니다. 호스트에서 벤치마크를 실행하면 Python 버전 충돌을 방지하고 리소스 분리를 ​​보장할 수 있습니다.
+이 가이드에서는 **Host Machine에서** vLLM 서버를 벤치마킹하는 방법을 설명합니다. 호스트에서 벤치마크를 실행하면 Python 버전 충돌을 방지하고 리소스 분리를 ​​보장할 수 있습니다.
 
 ##### Prerequisites
 * `llmperf` 라이브러리는 **Python 3.8 ~ 3.10** 환경을 권장합니다. 시스템 기본 Python 버전이 너무 높거나(3.11+), 패키지가 꼬이는 것을 방지하기 위해 `conda` 가상환경 사용을 권장합니다.

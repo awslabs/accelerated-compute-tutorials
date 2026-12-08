@@ -4,7 +4,7 @@
 
 # Serving Qwen3 8B Instruct on Trainium2 with vLLM + NxDI
 
-이 가이드는 **AWS Trainium2 `trn2.48xlarge`** 인스턴스에서 **vLLM 0.13 + NeuronX Distributed Inference (NxDI)**를 사용하여 [**Qwen3 8B Instruct**](https://huggingface.co/Qwen/Qwen3-8B) 모델을 서빙하는 방법을 설명합니다.
+이 가이드는 **AWS Trainium2 `trn2.48xlarge`** 인스턴스에서 **vLLM 0.13 + NeuronX Distributed Inference (NxDI)를** 사용하여 [**Qwen3 8B Instruct**](https://huggingface.co/Qwen/Qwen3-8B) 모델을 서빙하는 방법을 설명합니다.
 
 **모델 정보:**
 - **모델**: Qwen/Qwen3-8B
@@ -151,7 +151,7 @@ python -m vllm.entrypoints.openai.api_server \
     --port 8000
 ```
 
-**프로덕션 환경에서는 사전 컴파일을 권장**합니다:
+**프로덕션 환경에서는 사전 컴파일을 권장합니다**:
 - 컴파일 실패 시 디버깅 용이
 - 서버 시작 시간 단축 (1-3분)
 - 컴파일 로그 명확히 확인 가능
